@@ -23,7 +23,7 @@ jobs:
           ffmpeg -version | head -1
       - name: Sinkronkan lirik dengan lagu
         run: |
-          pip install faster-whisper
+          pip install faster-whisper "av>=11,<17"
           python scripts/sync.py
       - name: Install library
         run: |
