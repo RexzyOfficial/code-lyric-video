@@ -4,6 +4,7 @@ export const STYLE = {
   width: 1080,
   height: 1920,
   fps: 60,
+  intro: 6.0, // detik adegan terminal (Claude Code) sebelum masuk ke editor; 0 = tanpa intro
 
   fontSize: 80, // JetBrains Mono, lebar karakter = 0.6 x fontSize
   charW: 48,

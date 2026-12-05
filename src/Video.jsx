@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadFont as loadMono} from '@remotion/google-fonts/JetBrainsMono';
 import {loadFont as loadSans} from '@remotion/google-fonts/Inter';
 import lyrics from './data/lyrics.json';
@@ -11,11 +11,14 @@ import {
 import {Line} from './components/Line.jsx';
 import {Header, ActiveBand} from './components/Chrome.jsx';
 import {Popup, Bubble} from './components/Popup.jsx';
+import {Intro} from './components/Intro.jsx';
+import {introSeconds} from './engine/intro.js';
 
 const mono = loadMono('normal', {weights: ['400', '700'], subsets: ['latin']}).fontFamily;
 const sans = loadSans('normal', {weights: ['400', '600'], subsets: ['latin']}).fontFamily;
 
 const LINES = buildLines(lyrics, timing);
+const INTRO = introSeconds(lyrics);
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (p) => {
@@ -25,9 +28,27 @@ const smooth = (p) => {
 
 export const Video = () => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
-  const t = frame / fps;
-  const duration = durationInFrames / fps;
+  const {fps} = useVideoConfig();
+  const tv = frame / fps; // waktu video (termasuk adegan terminal di awal)
+  const t = tv - INTRO; // waktu adegan editor (0 = saat lagu mulai)
+  const duration = timing.duration;
+
+  const intro = INTRO > 0 && tv < INTRO + 0.6
+    ? <Intro t={tv} lyrics={lyrics} mono={mono} sans={sans} len={INTRO} />
+    : null;
+  const audio = timing.audio ? (
+    <Sequence from={Math.round(INTRO * fps)} layout="none">
+      <Audio src={staticFile(timing.audio)} />
+    </Sequence>
+  ) : null;
+  if (t < 0) {
+    return (
+      <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
+        {audio}
+        {intro}
+      </AbsoluteFill>
+    );
+  }
 
   const a = scrollAt(LINES, t);
   const act = activeAt(LINES, t);
@@ -64,8 +85,9 @@ export const Video = () => {
     : 0;
 
   return (
-    <AbsoluteFill style={{background: C.bg, opacity: fade, overflow: 'hidden'}}>
-      {timing.audio ? <Audio src={staticFile(timing.audio)} /> : null}
+    <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
+      {audio}
+      <AbsoluteFill style={{opacity: fade, overflow: 'hidden'}}>
 
       <AbsoluteFill
         style={{
@@ -167,6 +189,8 @@ export const Video = () => {
           pointerEvents: 'none',
         }}
       />
+      </AbsoluteFill>
+      {intro}
     </AbsoluteFill>
   );
 };

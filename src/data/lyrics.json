@@ -1,77 +1,91 @@
 {
- "judul": "merry-christmas",
- "file": "merry_christmas.rs",
+ "judul": "long-lonely-december",
+ "file": "long_lonely_december.rs",
  "file_lain": [
-  "haunted_home.rs"
+  "memories.rs"
  ],
- "fn": "merry_christmas",
- "hasil": "Goodbye",
+ "fn": "long_lonely_december",
+ "hasil": "Memory",
  "bahasa": "en",
  "baris": [
   {
-   "lirik": "one ticket out of your heavy gaze",
-   "kode": "one_ticket.out_of(your_heavy_gaze);"
+   "kode": "pain.never_permanent(tonight.its_killing_me);",
+   "lirik": "Pain is never permanent but tonight it's killing me"
   },
   {
-   "lirik": "one ticket off of your carousel",
-   "kode": "one_ticket.off_of(your_carousel);",
-   "miring": "kiri"
-  },
-  {
-   "lirik": "But you should know that I die slow",
-   "kode": "but_you.should_know(that_i.die_slow)",
-   "galat": {
-    "token": "die_slow",
-    "pesan": "error[E0382]: heart used after move"
-   }
-  },
-  {
-   "lirik": "Running through the halls of your haunted home",
-   "kode": ".running.through(halls.of_your_haunted_home)",
-   "peringatan": "warning: unreachable code"
-  },
-  {
-   "lirik": "And the toughest part is that we both know",
-   "kode": ".and(toughest_part.is_that(we.both_know))"
-  },
-  {
-   "lirik": "What happened to you",
-   "kode": ".what(happened.to_you)"
-  },
-  {
-   "lirik": "Why you're out on your own",
-   "kode": ".why(youre.out_on_your_own);"
-  },
-  {
-   "lirik": "Merry Christmas, please don't call",
-   "kode": "merry_christmas(please_dont.call);",
+   "kode": "i.hope(you.get_your_ballroom_floor)",
+   "lirik": "I hope you get your ballroom floor",
    "popup": {
     "pilihan": [
      {
-      "teks": "dont_call()",
-      "info": "fn -> Goodbye"
+      "teks": "hope()",
+      "info": "fn -> Memory"
      },
      {
-      "teks": "call_back()",
+      "teks": "hate()",
       "info": "deprecated"
      },
      {
-      "teks": "come_home()",
+      "teks": "forget()",
+      "info": "Result"
+     }
+    ],
+    "pilih": 0,
+    "token": "hope"
+   }
+  },
+  {
+   "kode": ".perfect_house(with.rose_red_doors);",
+   "lirik": "Your perfect house with rose red doors"
+  },
+  {
+   "kode": "im.the_last_thing(youd.remember)",
+   "lirik": "I'm the last thing you'd remember",
+   "zoom": 1.15
+  },
+  {
+   "kode": ".its_been(long.lonely_december);",
+   "lirik": "It's been a long, lonely December",
+   "peringatan": "warning: december never ends"
+  },
+  {
+   "kode": "i.wish_id_known(less.is_more)",
+   "lirik": "I wish I'd known that less is more",
+   "popup": {
+    "pilihan": [
+     {
+      "teks": "less()",
+      "info": "fn -> Memory"
+     },
+     {
+      "teks": "more()",
+      "info": "deprecated"
+     },
+     {
+      "teks": "known()",
       "info": "Option"
      }
     ],
     "pilih": 0,
-    "token": "call"
+    "token": "less"
    }
   },
   {
-   "lirik": "Merry Christmas, I'm not yours at all",
-   "kode": "merry_christmas(im_not.yours_at_all);"
+   "kode": ".but(i_was.passed_out.on_the_floor)",
+   "lirik": "But I was passed out on the floor",
+   "galat": {
+    "token": "passed_out",
+    "pesan": "error[E0382]: borrow of moved value"
+   }
   },
   {
-   "lirik": "Merry Christmas, please don't call me",
-   "kode": "merry_christmas(please_dont.call_me);",
-   "zoom": 1.22
+   "kode": ".and(thats.the_last_thing(i.remember))",
+   "lirik": "And that's the last thing I remember"
+  },
+  {
+   "kode": ".its_been(long.lonely_december);",
+   "lirik": "It's been a long, lonely December",
+   "zoom": 1.2
   }
  ]
 }
