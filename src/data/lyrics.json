@@ -1,0 +1,76 @@
+{
+ "judul": "merry-christmas",
+ "file": "merry_christmas.rs",
+ "file_lain": [
+  "haunted_home.rs"
+ ],
+ "fn": "merry_christmas",
+ "hasil": "Silence",
+ "bahasa": "en",
+ "baris": [
+  {
+   "kode": "one_ticket.out_of(your_heavy_gaze);",
+   "lirik": "one ticket out of your heavy gaze"
+  },
+  {
+   "kode": "one_ticket.off_of(your_carousel);",
+   "lirik": "one ticket off of your carousel"
+  },
+  {
+   "kode": "you_should_know.that_i(die_slow);",
+   "lirik": "But you should know that I die slow",
+   "galat": {
+    "token": "die_slow",
+    "pesan": "error[E0382]: use of moved heart"
+   }
+  },
+  {
+   "kode": "running.through(the_halls).of(your_haunted_home);",
+   "lirik": "Running through the halls of your haunted home"
+  },
+  {
+   "kode": "toughest_part.is_that(we_both_know)",
+   "lirik": "And the toughest part is that we both know",
+   "peringatan": "warning: truth left unused"
+  },
+  {
+   "kode": ".what_happened(to_you)",
+   "lirik": "What happened to you"
+  },
+  {
+   "kode": ".why_youre_out(on_your_own);",
+   "lirik": "Why you're out on your own"
+  },
+  {
+   "kode": "merry_christmas.please(dont_call);",
+   "lirik": "Merry Christmas, please don't call",
+   "popup": {
+    "pilihan": [
+     {
+      "teks": "dont_call()",
+      "info": "fn -> Silence"
+     },
+     {
+      "teks": "call_back()",
+      "info": "deprecated"
+     },
+     {
+      "teks": "pick_up()",
+      "info": "Option"
+     }
+    ],
+    "pilih": 0,
+    "token": "dont_call"
+   }
+  },
+  {
+   "kode": "merry_christmas.im_not_yours(at_all);",
+   "lirik": "Merry Christmas, I'm not yours at all"
+  },
+  {
+   "kode": "merry_christmas.please(dont_call_me);",
+   "lirik": "Merry Christmas, please don't call me",
+   "zoom": 1.22
+  }
+ ]
+}

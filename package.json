@@ -1,0 +1,15 @@
+{
+  "name": "code-lyric-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.js Video out/video.mp4 --concurrency=2 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "remotion": "4.0.545",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

@@ -1,0 +1,33 @@
+name: Render Video
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Sinkronkan lirik dengan lagu
+        run: |
+          pip install faster-whisper
+          python scripts/sync.py
+      - name: Install library
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Render
+        run: npm run render
+      - uses: actions/upload-artifact@v6
+        with:
+          name: video
+          path: out/video.mp4
+          retention-days: 7
