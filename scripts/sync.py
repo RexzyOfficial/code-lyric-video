@@ -8,6 +8,10 @@ Urutan prioritas waktu tiap baris:
   2. hasil Whisper (mendengar lagu, dicocokkan ke teks "lirik")
   3. perkiraan dari panjang teks
 Teks yang tampil di video SELALU dari lyrics.json; Whisper hanya dipakai untuk waktu.
+
+Selain waktu per baris, timing.json menyimpan "kata": waktu tiap kata lirik per baris. Mesin video
+memakainya supaya huruf diketik menempel ke kata yang sedang dinyanyikan. Baris dengan "t" manual
+tidak punya "kata" (diketik dengan irama biasa dalam jendela waktu baris).
 """
 import difflib
 import json
@@ -115,6 +119,36 @@ def tidy(spans, manual):
     return spans
 
 
+def build_kata(lyrics, spans, manual, words, shift):
+    """Waktu tiap kata lirik per baris: [{"w": kata, "s": mulai, "e": selesai}] atau None."""
+    out = []
+    for i, b in enumerate(lyrics["baris"]):
+        toks = [t for t in lyric_of(b).split() if norm(t)]
+        if manual[i] is not None or not toks:
+            out.append(None)
+            continue
+        s0, e0 = spans[i]
+        mine = [w for w in (words or []) if w["line"] == i]
+        res = []
+        if mine and all("start" in w for w in mine):
+            prev = s0
+            for w in mine:
+                st = max(w["start"] - shift, prev, s0)
+                en = max(w["end"] - shift, st + 0.05)
+                res.append({"w": w["text"], "s": round(st, 3), "e": round(en, 3)})
+                prev = st
+        else:
+            weights = [len(norm(t)) + 1 for t in toks]
+            total = sum(weights)
+            t0 = s0
+            for tok, wt in zip(toks, weights):
+                d = (e0 - s0) * wt / total
+                res.append({"w": tok, "s": round(t0, 3), "e": round(t0 + d * 0.9, 3)})
+                t0 += d
+        out.append(res)
+    return out
+
+
 def main():
     lyrics = json.loads((ROOT / "src/data/lyrics.json").read_text(encoding="utf-8"))
     manual = [b.get("t") for b in lyrics["baris"]]
@@ -127,6 +161,7 @@ def main():
         audio_src = found[0]
 
     work = None
+    words = None  # kata lirik yang sudah dicocokkan dengan suara (hanya bila Whisper dipakai dan cocok)
     if audio_src is not None:
         work = ROOT / "public" / "work.mp3"
         if cut:
@@ -148,6 +183,7 @@ def main():
         else:
             from faster_whisper import WhisperModel
 
+            aligned = False
             words = words_of(lyrics)
             model = WhisperModel("small", device="cpu", compute_type="int8")
             prompt = " ".join(lyric_of(b) for b in lyrics["baris"])[:220]
@@ -165,6 +201,9 @@ def main():
                 if ratio < 0.7:
                     print("PERINGATAN: kecocokan rendah, cek waktu baris di hasil video.")
                 spans = [list(s) for s in lines_from_words(lyrics, words)]
+                aligned = True
+            if not aligned:
+                words = None
         spans = tidy(spans, manual)
 
         trim_start = 0.0 if cut else max(0.0, spans[0][0] - LEAD_IN)
@@ -181,11 +220,15 @@ def main():
                 "-c:a", "libmp3lame", "-q:a", "2", str(ROOT / "public" / "clip.mp3")])
         work.unlink(missing_ok=True)
 
+    kata = build_kata(lyrics, spans, manual, words, trim_start)
     timing = {
         "duration": round(duration, 3),
         "audio": "clip.mp3" if audio_src is not None else None,
         "penutup": round(penutup, 3),
-        "baris": [{"start": round(s[0], 3), "end": round(s[1], 3)} for s in spans],
+        "baris": [
+            {"start": round(s[0], 3), "end": round(s[1], 3), **({"kata": k} if k else {})}
+            for s, k in zip(spans, kata)
+        ],
     }
     (ROOT / "src/data/timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"timing.json dibuat: {timing['duration']} detik, {len(spans)} baris")

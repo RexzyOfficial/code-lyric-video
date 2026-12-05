@@ -5,71 +5,72 @@
   "haunted_home.rs"
  ],
  "fn": "merry_christmas",
- "hasil": "Silence",
+ "hasil": "Goodbye",
  "bahasa": "en",
  "baris": [
   {
-   "kode": "one_ticket.out_of(your_heavy_gaze);",
-   "lirik": "one ticket out of your heavy gaze"
+   "lirik": "one ticket out of your heavy gaze",
+   "kode": "one_ticket.out_of(your_heavy_gaze);"
   },
   {
+   "lirik": "one ticket off of your carousel",
    "kode": "one_ticket.off_of(your_carousel);",
-   "lirik": "one ticket off of your carousel"
+   "miring": "kiri"
   },
   {
-   "kode": "you_should_know.that_i(die_slow);",
    "lirik": "But you should know that I die slow",
+   "kode": "but_you.should_know(that_i.die_slow)",
    "galat": {
     "token": "die_slow",
-    "pesan": "error[E0382]: use of moved heart"
+    "pesan": "error[E0382]: heart used after move"
    }
   },
   {
-   "kode": "running.through(the_halls).of(your_haunted_home);",
-   "lirik": "Running through the halls of your haunted home"
+   "lirik": "Running through the halls of your haunted home",
+   "kode": ".running.through(halls.of_your_haunted_home)",
+   "peringatan": "warning: unreachable code"
   },
   {
-   "kode": "toughest_part.is_that(we_both_know)",
    "lirik": "And the toughest part is that we both know",
-   "peringatan": "warning: truth left unused"
+   "kode": ".and(toughest_part.is_that(we.both_know))"
   },
   {
-   "kode": ".what_happened(to_you)",
-   "lirik": "What happened to you"
+   "lirik": "What happened to you",
+   "kode": ".what(happened.to_you)"
   },
   {
-   "kode": ".why_youre_out(on_your_own);",
-   "lirik": "Why you're out on your own"
+   "lirik": "Why you're out on your own",
+   "kode": ".why(youre.out_on_your_own);"
   },
   {
-   "kode": "merry_christmas.please(dont_call);",
    "lirik": "Merry Christmas, please don't call",
+   "kode": "merry_christmas(please_dont.call);",
    "popup": {
     "pilihan": [
      {
       "teks": "dont_call()",
-      "info": "fn -> Silence"
+      "info": "fn -> Goodbye"
      },
      {
       "teks": "call_back()",
       "info": "deprecated"
      },
      {
-      "teks": "pick_up()",
+      "teks": "come_home()",
       "info": "Option"
      }
     ],
     "pilih": 0,
-    "token": "dont_call"
+    "token": "call"
    }
   },
   {
-   "kode": "merry_christmas.im_not_yours(at_all);",
-   "lirik": "Merry Christmas, I'm not yours at all"
+   "lirik": "Merry Christmas, I'm not yours at all",
+   "kode": "merry_christmas(im_not.yours_at_all);"
   },
   {
-   "kode": "merry_christmas.please(dont_call_me);",
    "lirik": "Merry Christmas, please don't call me",
+   "kode": "merry_christmas(please_dont.call_me);",
    "zoom": 1.22
   }
  ]
