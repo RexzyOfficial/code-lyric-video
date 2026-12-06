@@ -43,15 +43,39 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: plan.width, height: plan.height }, deviceScaleFactor: 1 });
 const problems = [];
 page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+const consoleLog = [];
 page.on('console', (m) => {
-  if (m.type() !== 'error') return;
   const txt = m.text();
+  consoleLog.push(`[${m.type()}] ${txt}`.slice(0, 400));
+  if (m.type() !== 'error') return;
   if (/favicon/i.test(txt)) return;
   problems.push(`console: ${txt}`);
 });
+page.on('requestfailed', (r) => problems.push(`requestfailed: ${r.url()} ${r.failure()?.errorText || ''}`));
+page.on('response', (r) => { if (r.status() >= 400 && !/favicon/i.test(r.url())) problems.push(`http ${r.status()}: ${r.url()}`); });
+const diagnose = async (why) => {
+  console.error(`GAGAL: ${why}`);
+  try {
+    const info = await page.evaluate(() => {
+      const c = document.createElement('canvas');
+      const g = c.getContext('webgl2');
+      return { webgl2: !!g, studio: typeof window.webContentStudio, ua: navigator.userAgent };
+    });
+    console.error('Info halaman: ' + JSON.stringify(info));
+  } catch (e) { console.error('Info halaman tidak bisa dibaca: ' + e.message); }
+  console.error('Galat halaman:\n' + (problems.join('\n') || '(tidak ada)'));
+  console.error('Konsol browser:\n' + (consoleLog.slice(-40).join('\n') || '(kosong)'));
+  try { await page.screenshot({ path: path.join(outDir, 'diagnosa.png') }); } catch {}
+};
 
 await page.goto(`http://127.0.0.1:${port}/?capture=1`, { waitUntil: 'load' });
-await page.waitForFunction(() => window.webContentStudio && window.webContentStudio.ready, null, { timeout: 120000 });
+try {
+  await page.waitForFunction(() => window.webContentStudio && window.webContentStudio.ready, null, { timeout: 240000 });
+} catch (e) {
+  await diagnose('studio tidak siap dalam 240 detik (' + e.message.split('\n')[0] + ')');
+  await browser.close(); server.close();
+  process.exit(3);
+}
 const gl = await page.evaluate(() => {
   const c = document.createElement('canvas');
   const g = c.getContext('webgl2');

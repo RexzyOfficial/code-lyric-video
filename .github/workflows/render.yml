@@ -62,13 +62,16 @@ jobs:
           npx playwright-core install --with-deps chromium
       - name: Render gambar uji dan ukur kecepatan
         run: |
-          node scripts/render_chunk.mjs --stills --out out/stills | tee out/smoke.log
+          mkdir -p out/stills
+          set -o pipefail
+          node scripts/render_chunk.mjs --stills --out out/stills 2>&1 | tee out/stills/smoke.log
           { echo '## Uji render'; echo '```'; cat out/stills/speed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Contact sheet
         run: |
           ffmpeg -y -loglevel error -pattern_type glob -i 'out/stills/still_*.png' \
             -vf "scale=270:-1,tile=4x2:padding=6:color=black" -frames:v 1 out/stills/contact.png
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: stills
           path: out/stills
