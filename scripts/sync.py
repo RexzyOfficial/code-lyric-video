@@ -93,6 +93,16 @@ def ffmpeg(args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
+def load_audio(path):
+    """Decode ke float32 mono 16 kHz lewat ffmpeg, supaya tidak bergantung pada versi PyAV milik faster-whisper."""
+    import numpy as np
+
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
 def audio_duration(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
@@ -151,7 +161,7 @@ def main():
             words = words_of(lyrics)
             model = WhisperModel("small", device="cpu", compute_type="int8")
             prompt = " ".join(lyric_of(b) for b in lyrics["baris"])[:220]
-            segments, _ = model.transcribe(str(work), language=lyrics.get("bahasa", "en"),
+            segments, _ = model.transcribe(load_audio(work), language=lyrics.get("bahasa", "en"),
                                            word_timestamps=True, initial_prompt=prompt,
                                            condition_on_previous_text=False)
             heard = [(w.word, w.start, w.end) for s in segments for w in (s.words or []) if norm(w.word)]
