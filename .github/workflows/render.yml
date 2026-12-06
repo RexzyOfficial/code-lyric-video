@@ -1,38 +1,133 @@
-name: Render Video
+name: Render video sinema
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Pasang ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Pasang Python deps
+        run: pip install faster-whisper numpy scipy
+      - name: Cocokkan lirik dengan lagu
+        run: python scripts/sync.py
+      - name: Envelope audio dan BPM
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version | head -1
-      - name: Sinkronkan lirik dengan lagu
+          python scripts/envelopes.py public/clip.mp3 assets/edit_envelopes.json || echo "Envelope gagal, engine memakai ketukan sintetis"
+          cp public/clip.mp3 assets/edit.mp3
+      - name: Susun koreografi kamera
+        run: python scripts/build_choreo.py
+      - id: plan
+        run: echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: studio
+          retention-days: 2
+          path: |
+            choreography.js
+            plan.json
+            assets/edit_envelopes.json
+            assets/edit.mp3
+            public/clip.mp3
+            src/data/timing.json
+
+  smoke:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: studio
+          path: .
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Pasang ffmpeg dan Chromium
         run: |
-          pip install faster-whisper "av>=11,<17"
-          python scripts/sync.py
-      - name: Install library
-        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
-          npx remotion browser ensure
-      - name: Render
-        run: npm run render
+          npx playwright-core install --with-deps chromium
+      - name: Render gambar uji dan ukur kecepatan
+        run: |
+          node scripts/render_chunk.mjs --stills --out out/stills | tee out/smoke.log
+          { echo '## Uji render'; echo '```'; cat out/stills/speed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Contact sheet
+        run: |
+          ffmpeg -y -loglevel error -pattern_type glob -i 'out/stills/still_*.png' \
+            -vf "scale=270:-1,tile=4x2:padding=6:color=black" -frames:v 1 out/stills/contact.png
+      - uses: actions/upload-artifact@v6
+        with:
+          name: stills
+          path: out/stills
+
+  render:
+    needs: [prep, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: studio
+          path: .
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Pasang ffmpeg dan Chromium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-audit --no-fund
+          npx playwright-core install --with-deps chromium
+      - name: Render potongan ${{ matrix.chunk }}
+        run: node scripts/render_chunk.mjs --chunk ${{ matrix.chunk }} --out out/chunks
+      - uses: actions/upload-artifact@v6
+        with:
+          name: chunk-${{ matrix.chunk }}
+          retention-days: 2
+          path: out/chunks/*.mp4
+
+  merge:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: studio
+          path: .
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: out/chunks
+      - name: Pasang ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Gabung potongan dan pasang lagu
+        run: |
+          mkdir -p out/final
+          ls out/chunks/chunk_*.mp4 | sort | sed "s|^|file '$PWD/|; s|$|'|" > out/list.txt
+          cat out/list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i out/list.txt -i public/clip.mp3 \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/final/video.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of default=nw=1 out/final/video.mp4
       - uses: actions/upload-artifact@v6
         with:
           name: video
-          path: out/video.mp4
-          retention-days: 7
+          path: out/final/video.mp4

@@ -7,58 +7,41 @@
  "fn": "long_lonely_december",
  "hasil": "Memory",
  "bahasa": "en",
+ "kode_bahasa": "RS",
+ "akhir": "gelap",
  "baris": [
   {
-   "kode": "pain.never_permanent(tonight.its_killing_me);",
+   "kode": "pain.never_permanent.tonight_killing_me",
    "lirik": "Pain is never permanent but tonight it's killing me"
   },
   {
-   "kode": "i.hope(you.get_your_ballroom_floor)",
-   "lirik": "I hope you get your ballroom floor",
-   "popup": {
-    "pilihan": [
-     {
-      "teks": "hope()",
-      "info": "fn -> Memory"
-     },
-     {
-      "teks": "hate()",
-      "info": "deprecated"
-     },
-     {
-      "teks": "forget()",
-      "info": "Result"
-     }
-    ],
-    "pilih": 0,
-    "token": "hope"
-   }
+   "kode": ".i_hope(you_get_your_ballroom_floor)",
+   "lirik": "I hope you get your ballroom floor"
   },
   {
-   "kode": ".perfect_house(with.rose_red_doors);",
+   "kode": ".your_perfect_house(rose_red_doors);",
    "lirik": "Your perfect house with rose red doors"
   },
   {
-   "kode": "im.the_last_thing(youd.remember)",
+   "kode": "im.the_last_thing(youd_remember)",
    "lirik": "I'm the last thing you'd remember",
-   "zoom": 1.15
+   "peringatan": "warning: unused memory"
   },
   {
-   "kode": ".its_been(long.lonely_december);",
-   "lirik": "It's been a long, lonely December",
-   "peringatan": "warning: december never ends"
+   "kode": ".its_been_long(lonely_december);",
+   "lirik": "It's been a long, lonely December"
   },
   {
-   "kode": "i.wish_id_known(less.is_more)",
+   "kode": "i_wish.id_known(less_is_more)",
    "lirik": "I wish I'd known that less is more",
    "popup": {
     "pilihan": [
      {
-      "teks": "less()",
+      "teks": "less_is_more()",
       "info": "fn -> Memory"
      },
      {
-      "teks": "more()",
+      "teks": "more_is_more()",
       "info": "deprecated"
      },
      {
@@ -67,26 +50,25 @@
      }
     ],
     "pilih": 0,
-    "token": "less"
+    "token": "less_is_more"
    }
   },
   {
-   "kode": ".but(i_was.passed_out.on_the_floor)",
+   "kode": ".but_i_was(passed_out_on_the_floor)",
    "lirik": "But I was passed out on the floor",
    "galat": {
     "token": "passed_out",
-    "pesan": "error[E0382]: borrow of moved value"
+    "pesan": "error: process killed (SIGKILL)"
    }
   },
   {
-   "kode": ".and(thats.the_last_thing(i.remember))",
+   "kode": ".and_thats.the_last_thing(i_remember)",
    "lirik": "And that's the last thing I remember"
   },
   {
-   "kode": ".its_been(long.lonely_december);",
+   "kode": ".its_been_long(lonely_december);",
    "lirik": "It's been a long, lonely December",
    "zoom": 1.2
   }
- ],
- "intro": false
+ ]
 }
