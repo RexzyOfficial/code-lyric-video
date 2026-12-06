@@ -407,7 +407,7 @@ def main():
         "errorTimes": err_times, "clearErrorAt": clear_at, "gitBumpAt": 9999,
         "highlightWord": str((gaya.get("sorot") or {}).get("kata", "")),
         "highlightAt": float((gaya.get("sorot") or {}).get("t", 9999)),
-        "scrollKeepRow": 4, "moodShift": 0.0, "flareWindow": [0, 0],
+        "scrollKeepRow": 4, "moodShift": [9998, 9999], "flareWindow": [9996, 9997, 9998, 9999],
     }
 
     for ln in lines:
