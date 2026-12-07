@@ -1,35 +1,35 @@
 {
- "duration": 22.575,
+ "duration": 37.4,
  "audio": null,
- "penutup": 20.975,
+ "penutup": 35.8,
  "baris": [
   {
-   "start": 0.6,
+   "start": 1,
    "end": 3.25
   },
   {
-   "start": 3.65,
-   "end": 7.425
+   "start": 10,
+   "end": 10.3
   },
   {
-   "start": 7.825,
-   "end": 11.3
+   "start": 15,
+   "end": 15.3
   },
   {
-   "start": 11.7,
-   "end": 14.875
+   "start": 20,
+   "end": 20.3
   },
   {
-   "start": 15.275,
-   "end": 17.475
+   "start": 25,
+   "end": 25.3
   },
   {
-   "start": 17.875,
-   "end": 19.175
+   "start": 30,
+   "end": 30.3
   },
   {
-   "start": 19.575,
-   "end": 20.475
+   "start": 35,
+   "end": 35.3
   }
  ]
 }

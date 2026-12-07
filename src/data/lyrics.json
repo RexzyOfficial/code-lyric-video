@@ -13,7 +13,9 @@
  "baris": [
   {
    "kode": "do_you.think(i_forgotten.about_you);",
-   "lirik": "Do you think I have forgotten about you?"
+   "lirik": "Do you think I have forgotten about you?",
+   "t": 1,
+   "t_akhir": 8
   },
   {
    "kode": "something_bout_you.now(cant_remember)",
@@ -21,20 +23,28 @@
    "galat": {
     "token": "cant_remember",
     "pesan": "error[E0425]: memory not found"
-   }
+   },
+   "t": 10,
+   "t_akhir": 15
   },
   {
    "kode": ".same_damn_thing(made_heart_surrender);",
-   "lirik": "It's the same damn thing that made my heart surrender"
+   "lirik": "It's the same damn thing that made my heart surrender",
+   "t": 15,
+   "t_akhir": 20
   },
   {
    "kode": "miss_you.on_train(miss_you.in_morning);",
    "lirik": "And I miss you on a train, I miss you in the morning",
-   "peringatan": "warning: miss_you not dropped"
+   "peringatan": "warning: miss_you not dropped",
+   "t": 20,
+   "t_akhir": 25
   },
   {
    "kode": "i.never_know(what_to_think_about)",
-   "lirik": "I never know what to think about"
+   "lirik": "I never know what to think about",
+   "t": 25,
+   "t_akhir": 29
   },
   {
    "kode": ".i_think_about(you)",
@@ -56,12 +66,16 @@
     ],
     "pilih": 0,
     "token": "you"
-   }
+   },
+   "t": 30,
+   "t_akhir": 34
   },
   {
    "kode": ".about(you);",
    "lirik": "About you",
-   "zoom": 1.2
+   "zoom": 1.2,
+   "t": 35,
+   "t_akhir": 39
   }
  ]
 }

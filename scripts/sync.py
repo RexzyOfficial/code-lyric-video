@@ -153,7 +153,7 @@ def main():
         trim_start = 0.0
     else:
         if all(m is not None for m in manual):
-            spans = [[m, m + 2.0] for m in manual]
+            spans = [[m, (b.get("t_akhir") if b.get("t_akhir") is not None else m + 2.0)] for m, b in zip(manual, lyrics["baris"])]
             print("Semua baris punya 't' manual: Whisper dilewati.")
         else:
             from faster_whisper import WhisperModel
