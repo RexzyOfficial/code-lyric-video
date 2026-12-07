@@ -1,74 +1,66 @@
 {
- "merek": "rexxin_official",
-  "judul": "long-lonely-december",
- "file": "long_lonely_december.rs",
+ "judul": "about-you",
+ "file": "about_you.rs",
  "file_lain": [
   "memories.rs"
  ],
- "fn": "long_lonely_december",
+ "fn": "about_you",
  "hasil": "Memory",
  "bahasa": "en",
  "kode_bahasa": "RS",
- "akhir": "gelap",
+ "merek": "Rexxin_Official",
+ "akhir": "terang",
  "baris": [
   {
-   "kode": "pain.never_permanent.tonight_killing_me",
-   "lirik": "Pain is never permanent but tonight it's killing me"
+   "kode": "do_you.think(i_forgotten.about_you);",
+   "lirik": "Do you think I have forgotten about you?"
   },
   {
-   "kode": ".i_hope(you_get_your_ballroom_floor)",
-   "lirik": "I hope you get your ballroom floor"
+   "kode": "something_bout_you.now(cant_remember)",
+   "lirik": "And there was something 'bout you that now I can't remember",
+   "galat": {
+    "token": "cant_remember",
+    "pesan": "error[E0425]: memory not found"
+   }
   },
   {
-   "kode": ".your_perfect_house(rose_red_doors);",
-   "lirik": "Your perfect house with rose red doors"
+   "kode": ".same_damn_thing(made_heart_surrender);",
+   "lirik": "It's the same damn thing that made my heart surrender"
   },
   {
-   "kode": "im.the_last_thing(youd_remember)",
-   "lirik": "I'm the last thing you'd remember",
-   "peringatan": "warning: unused memory"
+   "kode": "miss_you.on_train(miss_you.in_morning);",
+   "lirik": "And I miss you on a train, I miss you in the morning",
+   "peringatan": "warning: miss_you not dropped"
   },
   {
-   "kode": ".its_been_long(lonely_december);",
-   "lirik": "It's been a long, lonely December"
+   "kode": "i.never_know(what_to_think_about)",
+   "lirik": "I never know what to think about"
   },
   {
-   "kode": "i_wish.id_known(less_is_more)",
-   "lirik": "I wish I'd known that less is more",
+   "kode": ".i_think_about(you)",
+   "lirik": "I think about you",
    "popup": {
     "pilihan": [
      {
-      "teks": "less_is_more()",
+      "teks": "you()",
       "info": "fn -> Memory"
      },
      {
-      "teks": "more_is_more()",
+      "teks": "forget()",
       "info": "deprecated"
      },
      {
-      "teks": "known()",
-      "info": "Option"
+      "teks": "remember()",
+      "info": "Result"
      }
     ],
     "pilih": 0,
-    "token": "less_is_more"
+    "token": "you"
    }
   },
   {
-   "kode": ".but_i_was(passed_out_on_the_floor)",
-   "lirik": "But I was passed out on the floor",
-   "galat": {
-    "token": "passed_out",
-    "pesan": "error: process killed (SIGKILL)"
-   }
-  },
-  {
-   "kode": ".and_thats.the_last_thing(i_remember)",
-   "lirik": "And that's the last thing I remember"
-  },
-  {
-   "kode": ".its_been_long(lonely_december);",
-   "lirik": "It's been a long, lonely December",
+   "kode": ".about(you);",
+   "lirik": "About you",
    "zoom": 1.2
   }
  ]
